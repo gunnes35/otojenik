@@ -1,0 +1,45 @@
+name: APK oluştur
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Paketleri kur
+        run: npm ci
+
+      - name: Android projesini hazırla
+        run: npx expo prebuild --platform android --no-install
+
+      - name: APK'yı derle
+        run: |
+          cd android
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../arac-defteri.apk
+
+      - name: Sürüm olarak yayınla
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Araç Defteri 1.0.${{ github.run_number }}
+          body: Telefona kurmak için aşağıdaki arac-defteri.apk dosyasını indir.
+          files: arac-defteri.apk
