@@ -128,7 +128,8 @@ function Main() {
     return (
       <View style={[s.center, { padding: 28 }]}>
         <Text style={{ fontSize: 64 }}>🚗</Text>
-        <Text style={s.h1}>Araç Defteri</Text>
+        <Text style={s.h1}>Otojenik</Text>
+        <Text style={[s.sub, { fontWeight: '700', color: C.primary }]}>Arabanın bakımlı hali</Text>
         <Text style={[s.sub, { textAlign: 'center', marginVertical: 12 }]}>
           Muayene, sigorta, kasko, MTV ve bakım tarihlerini unutma. Masraflarını tek yerde tut.
         </Text>

@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
-const STORAGE_KEY = 'aracDefteri.v1';
+const STORAGE_KEY = 'otojenik.v1';
 
 // ---------- Hatırlatma türleri ----------
 // next: "Yapıldı" denince bir sonraki tarih kaç ay sonra olsun / kaç km sonra
@@ -154,7 +154,7 @@ export async function scheduleFor(item, car) {
       `${item.title}${plate} için ${before} gün kaldı.`;
     try {
       const id = await Notifications.scheduleNotificationAsync({
-        content: { title: `${type.icon} Araç Defteri`, body },
+        content: { title: `${type.icon} Otojenik`, body },
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DATE,
           date: when,

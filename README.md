@@ -1,4 +1,6 @@
-# 🚗 Araç Defteri
+# 🚗 Otojenik
+
+**Arabanın bakımlı hali.** Muayene, sigorta ve bakım takibi.
 
 Muayene, trafik sigortası, kasko, MTV, yağ değişimi ve lastik tarihlerini unutma. Arabanın sana kaça mal olduğunu gör.
 
@@ -12,7 +14,7 @@ Muayene, trafik sigortası, kasko, MTV, yağ değişimi ve lastik tarihlerini un
 
 ## Telefona kurmak
 1. Sağdaki **Releases** bölümünden en yeni sürümü aç.
-2. `arac-defteri.apk` dosyasını telefonuna indir ve aç.
+2. `otojenik.apk` dosyasını telefonuna indir ve aç.
 3. Telefon "bilinmeyen kaynaklardan yükleme" izni isterse izin ver.
 
 ## Geliştirme
