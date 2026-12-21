@@ -1,4 +1,6 @@
-# 🚗 Otojenik
+<p align="center"><img src="logo/logo-256.png" width="128" alt="Otojenik logosu"></p>
+
+# Otojenik
 
 **Arabanın bakımlı hali.** Muayene, sigorta ve bakım takibi.
 

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A7BFF"/><stop offset="1" stop-color="#1240B8"/></linearGradient></defs><rect width="1024" height="1024" rx="224" fill="url(#g)"/><g transform="translate(512 512) scale(0.9) translate(-524 -540)">  <g id="car">
+    <!-- gövde -->
+    <path d="M196 640 Q196 560 262 548 L338 538 L410 444 Q430 420 462 420 L640 420 Q672 420 694 444 L772 536 L808 544 Q852 556 852 604 L852 640 Q852 676 816 676 L232 676 Q196 676 196 640 Z" fill="#FFFFFF"/>
+    <!-- camlar -->
+    <path d="M380 538 L436 466 Q446 454 462 454 L534 454 L534 538 Z" fill="#1E5EFF" opacity="0.9"/>
+    <path d="M566 454 L636 454 Q652 454 662 466 L722 538 L566 538 Z" fill="#1E5EFF" opacity="0.9"/>
+    <!-- far -->
+    <rect x="800" y="574" width="38" height="22" rx="10" fill="#FFC83D"/>
+    <!-- tekerlekler -->
+    <circle cx="338" cy="676" r="78" fill="#0B2A6B"/>
+    <circle cx="338" cy="676" r="34" fill="#FFFFFF"/>
+    <circle cx="712" cy="676" r="78" fill="#0B2A6B"/>
+    <circle cx="712" cy="676" r="34" fill="#FFFFFF"/>
+    <!-- parıltılar (bakımlı = fotojenik) -->
+    <path d="M760 250 Q770 318 838 328 Q770 338 760 406 Q750 338 682 328 Q750 318 760 250 Z" fill="#FFC83D"/>
+    <path d="M866 382 Q871 414 902 418 Q871 422 866 454 Q861 422 830 418 Q861 414 866 382 Z" fill="#FFC83D"/>
+  </g>
+</g></svg>
