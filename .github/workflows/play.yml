@@ -1,0 +1,48 @@
+name: Google Play paketi
+
+# "play" dalına yüklenince Google Play paketini (AAB) hazırlar.
+# Çıkan dosya, yüklenmeden önce Play yükleme anahtarıyla ayrıca imzalanır; anahtar burada durmaz.
+on:
+  push:
+    branches: [play]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Paketleri kur
+        run: npm ci
+
+      - name: Android projesini hazırla
+        run: npx expo prebuild --platform android --no-install
+
+      - name: AAB ve APK'yı derle
+        run: |
+          cd android
+          ./gradlew bundleRelease assembleRelease --no-daemon
+          mkdir -p ../play
+          cp app/build/outputs/bundle/release/app-release.aab ../play/
+          cp app/build/outputs/apk/release/app-release.apk ../play/
+
+      - name: Ön sürüm olarak koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete play-paket --yes --cleanup-tag || true
+          gh release create play-paket play/* --prerelease --target "$GITHUB_SHA" --title "Google Play paketi" --notes "Google Play hazırlığı için ara dosyalar. Telefona kurmak için en yeni otojenik.apk sürümünü kullan."
