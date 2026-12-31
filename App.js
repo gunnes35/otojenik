@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView,
+  Alert, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView,
   StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
@@ -379,6 +379,10 @@ function Cars({ cars, onAdd, onOpen }) {
         </Pressable>
       ))}
       <Btn title="+ Araç ekle" onPress={onAdd} />
+      <Pressable accessibilityRole="link" style={{ paddingVertical: 16, alignItems: 'center' }}
+        onPress={() => Linking.openURL('https://gunnes35.github.io/gizlilik/otojenik/').catch(() => {})}>
+        <Text style={s.link}>Gizlilik politikası</Text>
+      </Pressable>
     </View>
   );
 }
